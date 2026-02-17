@@ -1,18 +1,32 @@
 import { useState } from "react";
 
-export default function ProfileCard({ name, role, skills }) {
-  // const name = "Raj";
-  // const role = "React Learner";
-  // const skills = ["JSX", "Components", "Vite"];
-
+export default function ProfileCard({
+  id,
+  name,
+  role,
+  skills,
+  onDelete,
+  onUpdate,
+}) {
   const [likes, setLikes] = useState(0);
   const [showSkill, setShowSkill] = useState(true);
-  function sayHi() {
-    alert(`Hi ${name}`);
-  }
 
   function handleLike() {
     setLikes(likes + 1);
+  }
+
+  function toggleSkills() {
+    setShowSkill((prev) => !prev);
+  }
+
+  function handleUpdate() {
+    const newRole = window.prompt("Enter the role", role);
+    if (!newRole) return;
+
+    onUpdate({
+      id,
+      role: newRole,
+    });
   }
 
   return (
@@ -21,15 +35,31 @@ export default function ProfileCard({ name, role, skills }) {
     >
       <h2>{name}</h2>
       <p>{role}</p>
-      <ul>
-        {skills.map((skill) => (
-          <li key={skill}>{skill}</li>
-        ))}
-      </ul>{" "}
-      <button onClick={sayHi}>Say Hi!</button>
+      <div>
+        <button onClick={toggleSkills}>
+          {showSkill ? "Hide skills" : "Show skills"}
+        </button>
+      </div>
+
+      {showSkill && (
+        <ul>
+          {skills.map((skill) => (
+            <li key={skill}>{skill}</li>
+          ))}
+        </ul>
+      )}
+
       <div style={{ marginTop: 8 }}>
         <button onClick={handleLike}>Like</button>
         <span style={{ marginLeft: 8 }}>Likes: {likes}</span>
+      </div>
+
+      <div>
+        <button onClick={() => onDelete(id)}>Delete</button>
+      </div>
+
+      <div>
+        <button onClick={handleUpdate}>Update</button>
       </div>
     </article>
   );
